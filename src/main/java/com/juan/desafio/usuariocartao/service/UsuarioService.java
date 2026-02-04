@@ -7,8 +7,11 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Camada de serviço responsável pelas regras de negócio do usuário.
+ */
 @Service
-public class    UsuarioService {
+public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
 
@@ -42,5 +45,4 @@ public class    UsuarioService {
 
         return usuarioRepository.save(usuario);
     }
-
 }

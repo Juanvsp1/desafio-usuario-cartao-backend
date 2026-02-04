@@ -3,8 +3,11 @@ package com.juan.desafio.usuariocartao.entity;
 import jakarta.persistence.*;
 import java.util.List;
 
+/**
+ * Entidade que representa o usuário do sistema.
+ */
 @Entity
-@Table(name = "usuarios")
+@Table(name = "usuario")
 public class Usuario {
 
     @Id
@@ -17,13 +20,16 @@ public class Usuario {
 
     private String senha;
 
+    /**
+     * Lista de cartões vinculados ao usuário.
+     *
+     * JsonIgnore evita loop infinito na serialização.
+     */
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     @com.fasterxml.jackson.annotation.JsonIgnore
     private List<Cartao> cartoes;
 
-
-    // getters e setters
-
+    // Getters e setters
     public Long getId() {
         return id;
     }

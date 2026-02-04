@@ -2,6 +2,9 @@ package com.juan.desafio.usuariocartao.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Entidade que representa o cartão do usuário.
+ */
 @Entity
 public class Cartao {
 
@@ -9,30 +12,33 @@ public class Cartao {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long numeroCartao;
+    // Número do cartão (campo opcional / demonstrativo)
+    private String numeroCartao;
 
     private String nome;
 
+    // Indica se o cartão está ativo ou inativo
     private Boolean status;
 
+    // Tipo do cartão (COMUM, ESTUDANTE, TRABALHADOR)
     @Enumerated(EnumType.STRING)
     private TipoCartao tipoCartao;
 
+    // Relacionamento muitos cartões para um usuário
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
 
-    // GETTERS E SETTERS
-
+    // Getters e setters
     public Long getId() {
         return id;
     }
 
-    public Long getNumeroCartao() {
+    public String getNumeroCartao() {
         return numeroCartao;
     }
 
-    public void setNumeroCartao(Long numeroCartao) {
+    public void setNumeroCartao(String numeroCartao) {
         this.numeroCartao = numeroCartao;
     }
 
